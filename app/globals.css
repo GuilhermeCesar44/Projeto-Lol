@@ -24,3 +24,28 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.scroll-lol::-webkit-scrollbar {
+width: 8px;
+}
+
+.scroll-lol::-webkit-scrollbar-track  {
+  background:oklch(30.2% 0.056 229.695);
+  border-radius: 9999px;
+}
+
+.scroll-lol::-webkit-scrollbar-thumb:hover{
+  background: oklch(54.287% 0.26791 297.155);
+}
+
+.scroll-lol::-webkit-scrollbar-thumb{
+  background: #334155;
+  border-radius: 9999px;
+}
+
+.caixinha {
+
+  bottom: 10px;
+  right: 12px;
+  z-index: 50;
+}
