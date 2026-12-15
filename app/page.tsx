@@ -6,17 +6,42 @@ import Timer from "../src/components/Timer";
 import Champions from "@/src/components/ChampionGrid";
 import Filter from "@/src/components/ChampionFilter";
 
+
+
+  interface Champion {
+  id: string;
+  nome: string;
+  rota: string;
+  imagem: string;
+}
+
 export default function Home() {
   const [rotaAtiva, setRotaAtiva] = useState('ALL')
   const [busca, setBusca] = useState('')
+  const [confirmar, setConfirmar] = useState(true)
+  const [campeaoSelecionado,setCampeaoSelecionado] = useState<Champion | null>(null);
+  const [campeaoSorteado, setCampeaoSorteado] = useState<Champion | null>(null);
 
+
+
+
+ function handleSortearCampeao() {
+  const  campeaoAleatorio = Math.floor(Math.random() * CHAMPIONS.length)
+  const escolhido = CHAMPIONS[campeaoAleatorio]
+  setCampeaoSorteado(escolhido)
+
+
+}
+   
+  
 
   return(
     <div className="flex justify-between w-full h-screen p-4 overflow-hidden">
       
-  
+    {/*TIME AZUL*/} 
   <div className="flex flex-col gap-4"> 
-     <div className="w-64 h-25 border-2 border-white rounded-lg flex items-end justify-end p-2">Summoner 1</div>
+     <div 
+      className="w-64 h-25 border-2 border-white rounded-lg flex items-end justify-end p-2">Summoner 1</div>
      <div className="w-64 h-25 border-2 border-white rounded-lg flex items-end justify-end p-2">Summoner 2</div>
      <div className="w-64 h-25 border-2 border-white rounded-lg flex items-end justify-end p-2">Summoner 3</div>
      <div className="w-64 h-25 border-2 border-white rounded-lg flex items-end justify-end p-2">Summoner 4</div>
@@ -55,7 +80,7 @@ export default function Home() {
   
 
 
-    
+    {/*TIME VERMELHO*/}
   <div className="flex flex-col gap-4">
     <div className="w-64 h-25 border-2 border-white rounded-lg flex items-end justify-end p-2">Summoner 6</div>
     <div className="w-64 h-25 border-2 border-white rounded-lg flex items-end justify-end p-2">Summoner 7</div>
@@ -74,11 +99,15 @@ export default function Home() {
     </div>
 
   
-    <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50">
+    <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 ">
       <button 
       type="button"
-      onClick={() => ('')}
-      className="w-40 h-20 border border-gray-400  rounded-lg flex items-center justify-center">Confirmar</button>
+      disabled={!campeaoSelecionado || confirmar}
+      onClick={() =>{
+        handleSortearCampeao()
+        console.log("Sorteado:", campeaoSorteado)
+        setConfirmar(true)}}
+      className="w-40 h-20 border border-gray-400  rounded-lg flex items-center justify-center cursor-pointer">Confirmar</button>
     </div>
 
   

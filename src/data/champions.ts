@@ -1,7 +1,8 @@
- export interface CHAMPIONS {
+ export interface Champions {
   id: string;
   nome: string;
   rota: string;
+  imagem: string;
 }
 
 export const CHAMPIONS = [
