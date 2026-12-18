@@ -1,9 +1,13 @@
 import { useState } from "react"
-import { CHAMPIONS } from "../data/champions"
+import { CHAMPIONS, Champions as ChampionType } from "../data/champions"
 
 interface ChampionsProps {
   rotaAtiva: string
   busca: string
+}
+interface ChampionsProps {
+  campeaoSelecionado: ChampionType | null;
+  setCampeaoSelecionado: React.Dispatch<React.SetStateAction<ChampionType | null>>;
 }
 
 export default function Champions({rotaAtiva, busca}: ChampionsProps) {

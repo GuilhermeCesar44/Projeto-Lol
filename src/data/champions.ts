@@ -5,6 +5,7 @@
   imagem: string;
 }
 
+
 export const CHAMPIONS = [
     
   { id: 'Aatrox', nome: 'Aatrox', rota: 'TOP', imagem: 'https://ddragon.leagueoflegends.com/cdn/14.23.1/img/champion/Aatrox.png' },
